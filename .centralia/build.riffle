@@ -2,12 +2,6 @@
 # GitHub Actions build and manual-build workflows this repository used before
 # the move to Centralia.
 #
-# Java is preinstalled in the build VM under /opt/java/<N>; 17, 21 and 25 are the
-# versions CI covered. "requires" lists files that must exist inside the VM
-# before the first command runs, and "paths" puts their bin directory in front
-# of PATH. The tests start containers, so every job also requires the Docker CLI
-# from the VM. Centralia does not install or discover tools.
-#
 # Validate with:
 #   centralia validate .centralia/build.riffle
 
@@ -42,10 +36,6 @@ jobs : {
             linux
         ]
         timeout : 1h
-        requires : [
-            /opt/java/21/bin/java
-            /usr/bin/docker
-        ]
         paths : [
             /opt/java/21/bin
         ]
@@ -67,10 +57,6 @@ jobs : {
             linux
         ]
         timeout : 1h
-        requires : [
-            /opt/java/25/bin/java
-            /usr/bin/docker
-        ]
         paths : [
             /opt/java/25/bin
         ]
