@@ -62,7 +62,7 @@
         <slf4j.version>2.0.20</slf4j.version>
         <paramixel.version>6.2.6</paramixel.version>
         <kafka-clients.version>4.4.0</kafka-clients.version>
-        <mongodb-driver.version>5.15.0</mongodb-driver.version>
+        <mongodb-driver.version>5.16.0</mongodb-driver.version>
         <palantir-java-format.version>2.91.0</palantir-java-format.version>
         <pmd.version>7.30.0</pmd.version>
         <!-- Plugin versions -->
