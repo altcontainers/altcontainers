@@ -126,6 +126,7 @@ public final class ContainerManager {
     private final ConcurrentHashMap<String, CompletableFuture<Void>> inflightPulls = new ConcurrentHashMap<>();
     private volatile Function<String, ContainerMetadata> metadataInspector = this::inspectAfterStart;
     private volatile ContainerStopper containerStopper = this::stopWithTimeout;
+    private volatile Function<String, Boolean> imageAvailabilityChecker = this::isImageAvailableLocally;
     private final Set<String> localImageCache = ConcurrentHashMap.newKeySet();
 
     private ContainerManager() {
@@ -212,12 +213,48 @@ public final class ContainerManager {
     }
 
     /**
+     * Installs a local image availability checker for internal lifecycle tests.
+     *
+     * @param checker the image availability checker
+     */
+    void setImageAvailabilityCheckerForTesting(Function<String, Boolean> checker) {
+        imageAvailabilityChecker = Objects.requireNonNull(checker, "checker must not be null");
+    }
+
+    /**
+     * Restores the production local image availability checker.
+     */
+    void resetImageAvailabilityCheckerForTesting() {
+        imageAvailabilityChecker = this::isImageAvailableLocally;
+    }
+
+    /**
      * Returns the Docker client.
      *
      * @return the Docker client
      */
     private DockerClient dockerClient() {
         return DockerClientFactory.client();
+    }
+
+    /**
+     * Checks whether the given image exists in the local Docker daemon
+     * image store. Returns {@code false} for a {@link NotFoundException}
+     * (image not pulled); wraps other daemon communication errors in a
+     * {@link ContainerException}.
+     *
+     * @param image the image name
+     * @return {@code true} if the image exists locally
+     * @throws ContainerException on daemon communication errors other than 404
+     */
+    boolean checkImageAvailableLocally(String image) {
+        try {
+            return imageAvailabilityChecker.apply(image);
+        } catch (ContainerException e) {
+            throw e;
+        } catch (RuntimeException e) {
+            throw new ContainerException("Failed to inspect local image: " + image, e);
+        }
     }
 
     /**
@@ -387,7 +424,7 @@ public final class ContainerManager {
                 throw e;
             }
             localImageCache.remove(image);
-            if (isImageAvailableLocally(image)) {
+            if (checkImageAvailableLocally(image)) {
                 localImageCache.add(image);
             } else {
                 pullImage(image);
@@ -435,7 +472,7 @@ public final class ContainerManager {
         ResourceSession session = ctrl.ensureReady();
 
         String image = spec.image();
-        if (!localImageCache.contains(image) && !isImageAvailableLocally(image)) {
+        if (!localImageCache.contains(image) && !checkImageAvailableLocally(image)) {
             pullImage(image);
         } else {
             localImageCache.add(image);

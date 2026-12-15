@@ -10,8 +10,8 @@ description: Common issues and solutions when using Altcontainers.
 ### "Container did not become ready: ..."
 
 The container started but the wait conditions were not satisfied within the readiness timeout. The
-message lists each unsatisfied strategy's target, its last observed result, and the timeout, for
-example:
+message lists diagnostics for every configured strategy — its target, last observed result, and
+timeout — for example:
 
 ```
 Container did not become ready: HttpWaitStrategy failed for image nginx:1.27, container <id>, URL http://localhost:32768/, expected status 200..399, last status none within 60s; last error: ConnectException: Connection refused
@@ -94,8 +94,8 @@ exist.
 ### "Reaper failed to start"
 
 Container creation aborts before the container is created because the reaper process could not be
-launched, or did not publish its port within `altcontainers.reaper.startup.timeout.ms`. A failed
-reaper handshake is reported as `Reaper unavailable: ...` instead.
+launched, or did not publish its port within `altcontainers.reaper.startup.timeout.ms`. A reaper
+that rejects the session handshake is reported as `Reaper handshake failed: ...` instead.
 
 **Causes:**
 - The reaper process could not be spawned (for example the `java` executable that started the
@@ -135,7 +135,6 @@ The container port is not in the cached bindings from the post-start inspection.
 **Causes:**
 - The port was not exposed via `.exposePorts()`
 - Docker did not publish the port
-- The spec used to create the container did not expose the port
 
 **Solutions:**
 - Always call `.exposePorts()` for ports you need to access

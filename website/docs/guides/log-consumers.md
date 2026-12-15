@@ -78,7 +78,7 @@ ContainerSpec containerSpec = ContainerSpec.builder("my-image")
 | `utf8String()` / `utf8StringWithoutLineEnding()` | Raw decoding, binary processing, fidelity-sensitive consumers |
 | `bytes()` / `string(Charset)` | Byte-level access, non-UTF-8 charsets |
 
-Safe methods remove NUL, unsafe control characters, DEL, and ANSI terminal escape sequences
+Safe methods remove NUL, unsafe C0/C1 control characters, DEL, and ANSI terminal escape sequences
 (CSI and OSC) that can alter terminal state or cause tools like `grep` to classify captured output
 as binary. They preserve printable Unicode, tabs, line feeds, and carriage returns.
 

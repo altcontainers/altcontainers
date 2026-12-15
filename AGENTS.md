@@ -10,7 +10,7 @@ Instructions for coding agents working with this project, whether it is a Git ch
 - Treat `PROJECT.md` (when present), the repository's specifications, architecture docs, build
   configuration, tests, and existing source as the authorities for **project-specific facts**. Planning documents record decisions but
   do not prove that the current implementation matches them.
-- Use `DESIGN.md` and `IMPLEMENT.md` for the workflows described below.
+- Use the design and implementation plan workflows described in sections 3 and 7.
   They are templates, not additional permission to change code.
 - If instructions or sources conflict, identify the conflict. Do not silently invent a resolution
   to a behavior-defining or destructive conflict.
@@ -137,11 +137,11 @@ blocked, report the work as partial/blocked rather than assuming it works.
 
 ## 7. Planning and handoff contract
 
-**Design plan** (`DESIGN.md`) defines the problem, observed baseline, requirements,
+**Design plan** (`plans/<slug>.design.md`) defines the problem, observed baseline, requirements,
 constraints, proposed behavior, decisions/trade-offs, relevant edge cases, acceptance criteria, and
 open questions. It should not prescribe a file-by-file work schedule or record execution results.
 
-**Implementation plan** (`IMPLEMENT.md`) translates the governing design—or an explicitly
+**Implementation plan** (`plans/<slug>.impl.md`) translates the governing design—or an explicitly
 justified small change—into ordered, concrete modifications, regression coverage, commands, gates,
 rollback considerations, and an execution record. It must not silently redefine design decisions.
 

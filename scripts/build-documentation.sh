@@ -43,11 +43,11 @@ fail() {
 
 check_dependencies() {
     if ! command -v node &>/dev/null; then
-        fail "node is not installed. Please install Node.js 18+."
+        fail "node is not installed. Please install Node.js 20+."
     fi
 
     if ! command -v npm &>/dev/null; then
-        fail "npm is not installed. Please install Node.js 18+."
+        fail "npm is not installed. Please install Node.js 20+."
     fi
 
     if ! command -v jq &>/dev/null; then

@@ -71,7 +71,7 @@ cd altcontainers
 ### Documentation
 
 The documentation site is a Docusaurus project in `website/`. Building it requires Node.js 20+
-(the version declared in `website/package.json`) and npm; the validation scripts also require `jq`.
+(the version declared in `website/package.json`) and npm; the validation scripts also require `jq` and `awk`.
 
 ```bash
 cd website
@@ -144,18 +144,20 @@ All commits must be signed off to satisfy the [Developer Certificate of Origin (
 # Run all tests
 ./mvnw test
 
-# Tests plus Spotless, PMD, and JaCoCo checks
+# Tests plus Spotless, PMD, and JaCoCo coverage reporting
 ./mvnw verify
 
 # Build without running tests
-./mvnw clean install -DskipTests
+./mvnw clean install -DskipTests -Dparamixel.skipTests=true
 
 # Repeat the test suite to look for flaky tests
 ./scripts/stress-test.sh 5
 ```
 
 The test commands (`./mvnw test`, `./mvnw verify`, `./mvnw clean install`, and the stress test)
-require a running Docker daemon. `-DskipTests` skips them.
+require a running Docker daemon. To skip tests during a build, pass both `-DskipTests` and
+`-Dparamixel.skipTests=true`: Surefire honors `skipTests`, while the Paramixel plugin that runs
+the examples honors only `paramixel.skipTests`.
 
 ### Writing Tests
 

@@ -47,7 +47,7 @@ const config = {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.js'),
           editUrl: 'https://github.com/altcontainers/altcontainers/tree/main/website/',
-          lastVersion: '0.5.1',
+          lastVersion: '0.5.0',
           versions: {
             current: {
               label: 'Unreleased',
@@ -56,12 +56,10 @@ const config = {
               badge: true,
             },
             '0.5.1': {
-              banner: 'none',
+              banner: 'unreleased',
             },
             '0.5.0': {
-              banner: 'unmaintained',
-              label: '0.5.0 (Unmaintained)',
-              className: 'notice-unmaintained',
+              banner: 'none',
             },
             '0.4.2': {
               banner: 'unmaintained',

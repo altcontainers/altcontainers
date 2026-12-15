@@ -179,7 +179,7 @@ without releasing to Maven Central, and a release does not publish the site.
 ```
 
 Documentation publishing requires `WWW_ALTCONTAINERS_ORG` (or `--ssh-host <alias>`), `rsync`, `ssh`,
-Node.js 20+ with npm, and `jq` (used by the documentation validation script).
+Node.js 20+ with npm, `jq`, and `awk` (used by the documentation validation scripts).
 It builds the whole site — the unreleased working copy in `website/docs` plus every frozen version in
 `website/versioned_docs` — validates it, and rsyncs `website/build` to the documentation host. The build fails if
 `website/versions.json` lists a version without content or without a versioned sidebar, if a
@@ -279,9 +279,8 @@ Fix the issue on `main`, then start over from Step 1.
 
 ### Step 2 — Wait for CI to pass
 
-CI runs automatically on the release branch. Wait for all jobs to pass before proceeding.
-
-See: [GitHub Actions](https://github.com/altcontainers/altcontainers/actions)
+CI runs automatically on the release branch (job definitions are in `.centralia/build.riffle`).
+Wait for all jobs to pass before proceeding.
 
 **If CI fails:** fix the issue on the release branch, push, and wait for CI to pass again. If the issue requires changes on `main`, delete the release branch (local and remote), fix `main`, and start over:
 
