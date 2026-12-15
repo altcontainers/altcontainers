@@ -194,7 +194,7 @@ altcontainers.container.startup.readiness.poll.max.ms=1000
 
 #### `altcontainers.container.startup.retry.backoff.multiplier.ms`
 
-Multiplier for linear backoff between startup attempts. The sleep duration before attempt N is `multiplier × N` milliseconds.
+Multiplier for linear backoff between startup attempts. After failed attempt N, the sleep before attempt N+1 is `multiplier × N` milliseconds.
 
 **Values:** Positive integer (milliseconds)
 
@@ -310,7 +310,7 @@ A network takes a slot when creation begins and holds it until creation fails or
 altcontainers.networks.parallelism=4
 ```
 
-The legacy key `altcontainers.reaper.networks.parallelism` is still honored as a fallback at every configuration layer.
+The legacy key `altcontainers.reaper.networks.parallelism` is resolved through the same precedence order when the primary key is absent from every layer. Because the bundled `altcontainers.properties` defines the primary key, the legacy key is normally not reached unless that bundled entry is absent or overridden in a custom classpath properties file.
 
 ---
 
@@ -432,8 +432,8 @@ values fail with a `ContainerException`:
 - **Integer values** must be positive (greater than zero), with the exception of `altcontainers.networks.parallelism`, which must be zero or greater
 - **Docker host** must be a valid URI with a supported scheme (validated when the Docker client is created)
 
-Malformed properties files or invalid values throw `ContainerException` on first access, not
-mid-startup. Reaper-only settings are validated by the reaper process at startup; an invalid
+Malformed properties files or invalid values (other than the Docker host, which is validated when
+the Docker client is created) throw `ContainerException` on first access, not mid-startup. Reaper-only settings are validated by the reaper process at startup; an invalid
 `altcontainers.reaper.cleanup.max.attempts` makes the reaper exit with status `1`, while an
 unrecognized `altcontainers.reaper.log.level` falls back to `INFO`.
 

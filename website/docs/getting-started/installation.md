@@ -27,7 +27,7 @@ testImplementation("org.altcontainers:core:0.5.0")
 
 ## Prerequisites
 
-- **Java 17+** — Altcontainers is compiled and tested against Java 17 and later.
+- **Java 17+** — Altcontainers targets Java 17 and is compiled and tested in CI on Java 17, 21, and 25.
 - **Docker daemon** — Altcontainers communicates with Docker through the shaded
   [docker-java](https://github.com/docker-java/docker-java) client. The daemon must be running
   and reachable. See [Configuration](../guides/configuration) for Docker host resolution.

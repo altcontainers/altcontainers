@@ -66,7 +66,9 @@ ContainerSpec retrying = containerSpec.with(builder -> builder.startupAttempts(3
   startup attempt and is wrapped in `ContainerException`; an `Error` (such as a failed assertion)
   destroys the attempt's container and propagates without further attempts.
 - `startupCheckStrategy(StartupCheckStrategy)` — evaluated after Docker starts the container and
-  before readiness wait strategies run (default: the container must still be running).
+  before readiness wait strategies run (default: the container must still be running). Implement
+  `waitUntilStartupSuccessful(Container, Duration)` to supply a custom check; it should throw
+  `ContainerException` if the check does not succeed within the timeout.
 
 ## Environment variables
 
@@ -89,9 +91,10 @@ ContainerSpec.builder("my-image")
     .build();
 ```
 
-Every key must also be exposed through `exposePorts(...)`. A host-port value of `0` lets Docker
-choose an ephemeral port. Exposed ports without a fixed binding are also assigned ephemeral host
-ports.
+Every key must also be exposed through `exposePorts(...)`. The exposure check runs when
+`portBindings(...)` is called, so call `exposePorts(...)` first. A host-port value of `0` lets
+Docker choose an ephemeral port. Exposed ports without a fixed binding are also assigned
+ephemeral host ports.
 
 ## Other container settings
 

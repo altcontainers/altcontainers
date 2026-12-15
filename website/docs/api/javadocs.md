@@ -26,9 +26,9 @@ let your IDE resolve the Javadoc and sources artifacts from Maven Central.
 
 Generated Javadoc is written to `core/target/reports/apidocs/`.
 
-To generate Javadoc for another module, replace `core` with that module name. The release
-packaging step runs the Javadoc plugin with `doclint=all` and `-Werror`, so broken Javadoc fails
-the build.
+To generate Javadoc for another module, replace `core` with that module name. The Maven build runs
+the Javadoc plugin in the `package` phase with `doclint=all` and `-Werror` for the `core` and
+`reaper` modules (the `examples` module skips Javadoc), so broken Javadoc fails the build.
 
 ## API stability
 

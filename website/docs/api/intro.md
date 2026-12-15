@@ -27,9 +27,9 @@ The Altcontainers public API lives in the `org.altcontainers.api` package.
 | `OutputFrame` | Raw container output frame with stream metadata |
 | `StartupCheckStrategy` | Functional interface for startup-check strategies evaluated after Docker starts the container |
 
-Composite strategies are represented by `AllOfWaitStrategy` and `AnyOfWaitStrategy`, with
-`CompositeWaitStrategy` as their public abstract base class. Their constructors are
-package-private; create them with `Wait.allOf(...)` and `Wait.anyOf(...)`.
+Composite strategies are implemented by the package-private `AllOfWaitStrategy` and
+`AnyOfWaitStrategy` classes (extending the package-private `CompositeWaitStrategy`). They are
+not part of the public API; create them with `Wait.allOf(...)` and `Wait.anyOf(...)`.
 
 ## Design patterns
 

@@ -19,6 +19,7 @@ package nonapi.org.altcontainers.api;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.github.dockerjava.api.exception.DockerClientException;
 import com.github.dockerjava.api.model.AccessMode;
 import com.github.dockerjava.api.model.Bind;
 import com.github.dockerjava.api.model.ExposedPort;
@@ -43,6 +44,23 @@ class ContainerManagerTest {
         assertThat(ContainerManager.dockerStopTimeoutSeconds(0)).isEqualTo(1);
         assertThat(ContainerManager.dockerStopTimeoutSeconds(1)).isEqualTo(1);
         assertThat(ContainerManager.dockerStopTimeoutSeconds(30)).isEqualTo(30);
+    }
+
+    @Test
+    void shouldWrapLocalImageInspectDaemonErrorsInContainerException() {
+        ContainerManager manager = ContainerManager.getInstance();
+        DockerClientException daemonFailure = new DockerClientException("synthetic daemon failure");
+        manager.setImageAvailabilityCheckerForTesting(image -> {
+            throw daemonFailure;
+        });
+        try {
+            assertThatThrownBy(() -> manager.checkImageAvailableLocally("missing-image:latest"))
+                    .isInstanceOf(ContainerException.class)
+                    .hasMessageContaining("Failed to inspect local image: missing-image:latest")
+                    .hasCause(daemonFailure);
+        } finally {
+            manager.resetImageAvailabilityCheckerForTesting();
+        }
     }
 
     @Test

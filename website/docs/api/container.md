@@ -62,7 +62,7 @@ try (Container container = Container.create(spec)) {
 ```
 
 `close(container)`:
-- Attempts a graceful stop bounded by `altcontainers.reaper.stop.timeout.ms` (plus a short buffer), then removes the container
+- Attempts a graceful stop bounded by `altcontainers.reaper.stop.timeout.ms` (plus a short buffer), then removes the container. Removal is retried up to three times; if it still fails, removal is handed to the reaper
 - If the stop times out or fails, force-removes the container synchronously (bounded at 10 seconds). If that also fails, or the JVM is shutting down or the close is interrupted, the container is handed to the reaper for asynchronous cleanup and `close()` returns
 - Idempotent — safe to call multiple times
 - No-op if `container` is `null`
@@ -90,7 +90,8 @@ String image = container.image();
 
 ### `isRunning()`
 
-Returns `true` if the container exists and is in the `running` state. Absent containers return `false`.
+Returns `true` if the container exists and is in the `running` state. Absent containers and
+Docker daemon communication errors return `false`.
 
 ```java
 if (container.isRunning()) {

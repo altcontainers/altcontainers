@@ -165,7 +165,7 @@ public final class HttpWaitStrategy implements ManagedWaitStrategy {
      * already. It is treated as a literal URI path, not a request target with
      * a query string: for example, {@code /health?deep=true} is sent as
      * {@code /health%3Fdeep=true}, with no query. Inputs are validated; callers can also validate via
-     * {@code ContainerSpec.Builder#waitForHttpResponse(int)} or
+     * {@code GenericContainerSpec.Builder#waitForHttpResponse(int)} or
      * equivalent.
      *
      * @param protocol the HTTP protocol variant; must not be {@code null}.

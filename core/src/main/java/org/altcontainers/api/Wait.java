@@ -36,8 +36,8 @@ import java.util.regex.Pattern;
  * }</pre>
  *
  * <p>Composite strategies are created through {@link #allOf(WaitStrategy...)} and
- * {@link #anyOf(WaitStrategy...)}. The concrete composite classes are public, but their
- * constructors are package-private.
+ * {@link #anyOf(WaitStrategy...)}. The concrete composite classes are package-private; use
+ * these factory methods to create them.
  *
  * <p>The builder convenience methods on {@link GenericContainerSpec.Builder}
  * delegate to these factories.
