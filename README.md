@@ -77,7 +77,8 @@ try (Container container = Container.create(containerSpec)) {
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents writing tests or porting
+Testcontainers tests should read [AI_GUIDE.md](AI_GUIDE.md) first.
 
 ## License
 
