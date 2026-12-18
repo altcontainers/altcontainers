@@ -49,6 +49,10 @@ class ReaperLifecycleTest {
         return ReaperLifecycleTest.class.getClassLoader().getResource("reaper.jar") != null;
     }
 
+    static boolean dockerAndReaperAvailable() {
+        return dockerAvailable() && reaperJarAvailable();
+    }
+
     static boolean dockerAvailable() {
         try {
             ProcessBuilder pb = new ProcessBuilder("docker", "info");
@@ -62,7 +66,7 @@ class ReaperLifecycleTest {
     }
 
     @Test
-    @EnabledIf("reaperJarAvailable")
+    @EnabledIf("dockerAndReaperAvailable")
     void reaperShouldExitAndCleanupOnTerminate() throws Exception {
         String sessionId = UUID.randomUUID().toString();
         Path jarPath = Paths.get(System.getProperty("java.io.tmpdir"), "altcontainers-reaper-" + sessionId + ".jar");
@@ -130,7 +134,7 @@ class ReaperLifecycleTest {
 
     @Test
     @Tag("slow")
-    @EnabledIf("reaperJarAvailable")
+    @EnabledIf("dockerAndReaperAvailable")
     void reaperShouldExitAndCleanupOnConnectionDrop() throws Exception {
         String sessionId = UUID.randomUUID().toString();
         Path jarPath = Paths.get(System.getProperty("java.io.tmpdir"), "altcontainers-reaper-" + sessionId + ".jar");
@@ -238,7 +242,7 @@ class ReaperLifecycleTest {
     // ── IT-001: Transient container cleanup recovery ──
 
     @Test
-    @EnabledIf("dockerAvailable")
+    @EnabledIf("dockerAndReaperAvailable")
     void reaperShouldRecoverFromTransientContainerFailure() throws Exception {
         String sessionId = UUID.randomUUID().toString();
         String containerName = "altcontainers-it001-" + sessionId;
@@ -286,7 +290,7 @@ class ReaperLifecycleTest {
     // ── IT-002: Container cleanup with bounded attempts ──
 
     @Test
-    @EnabledIf("dockerAvailable")
+    @EnabledIf("dockerAndReaperAvailable")
     void reaperShouldRetryPoisonPillExactlyMaxAttempts() throws Exception {
         String sessionId = UUID.randomUUID().toString();
         String containerName = "altcontainers-it002-" + sessionId;
@@ -330,7 +334,7 @@ class ReaperLifecycleTest {
     // ── IT-003: Network cleanup after container removal ──
 
     @Test
-    @EnabledIf("dockerAvailable")
+    @EnabledIf("dockerAndReaperAvailable")
     void reaperShouldHandleNetworkWithActiveEndpointsTransiently() throws Exception {
         String sessionId = UUID.randomUUID().toString();
         String networkName = "altcontainers-it003-" + sessionId;
@@ -391,7 +395,7 @@ class ReaperLifecycleTest {
     // ── IT-004: Config forwarding — max attempts system property ──
 
     @Test
-    @EnabledIf("dockerAvailable")
+    @EnabledIf("dockerAndReaperAvailable")
     void reaperShouldHonorMaxAttemptsSystemProperty() throws Exception {
         String sessionId = UUID.randomUUID().toString();
         String containerName = "altcontainers-it004-" + sessionId;
@@ -438,7 +442,7 @@ class ReaperLifecycleTest {
     // ── IT-005: Drain sweep before exit ──
 
     @Test
-    @EnabledIf("dockerAvailable")
+    @EnabledIf("dockerAndReaperAvailable")
     void reaperShouldDrainSweepBeforeExit() throws Exception {
         String sessionId = UUID.randomUUID().toString();
         String containerName = "altcontainers-it005-" + sessionId;

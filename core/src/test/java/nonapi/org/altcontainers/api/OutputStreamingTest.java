@@ -26,6 +26,7 @@ import org.altcontainers.api.Container;
 import org.altcontainers.api.ContainerSpec;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIf;
 
 /**
  * Verifies that {@code outputListener} consumers receive container output frames
@@ -35,6 +36,10 @@ import org.junit.jupiter.api.Test;
  */
 @Tag("docker")
 class OutputStreamingTest {
+
+    static boolean dockerAndReaperAvailable() {
+        return ContainerManagerPullTest.dockerAndReaperAvailable();
+    }
 
     /**
      * A container that prints a readiness marker, then keeps printing {@code TICK}
@@ -53,6 +58,7 @@ class OutputStreamingTest {
      * polled for a fresh post-startup {@code TICK}.
      */
     @Test
+    @EnabledIf("dockerAndReaperAvailable")
     void outputListenerReceivesFramesAfterReadiness() throws Exception {
         List<String> ticks = Collections.synchronizedList(new ArrayList<>());
         ContainerSpec spec = ContainerSpec.builder("alpine:latest")
