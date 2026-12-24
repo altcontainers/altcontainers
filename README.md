@@ -4,7 +4,7 @@
 [![Maven Central](https://img.shields.io/maven-central/v/org.altcontainers/core)](https://central.sonatype.com/search?namespace=org.altcontainers)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-Altcontainers is a lightweight Java 17+ Docker container lifecycle management library.
+Altcontainers is a lightweight Java 17+ library for Docker test containers.
 
 ## Requirements
 
